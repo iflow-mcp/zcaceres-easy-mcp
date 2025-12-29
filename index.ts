@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 import BaseMCP from "./lib/EasyMCP";
 
 const mcp = BaseMCP.create("test-mcp", {
@@ -54,7 +55,6 @@ mcp.prompt({
   args: [
     {
       name: "name",
-      type: "string",
       description: "Your name",
       required: true,
     },

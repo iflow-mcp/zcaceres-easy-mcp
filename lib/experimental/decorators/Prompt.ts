@@ -22,9 +22,8 @@ export function Prompt(config?: PromptDefinition) {
       description: config?.description || metadata.description || `a prompt`,
       args: inputParamsSource.map((param) => ({
         name: param.name,
-        // In the MCP TS SDK prompt arguments do not have a type, so we don't worry about it here!
         description: "", // You might want to add a way to specify parameter descriptions
-        required: !param.optional,
+        required: 'required' in param ? param.required !== false : true,
       })),
       fn: (argsObject: any) => {
         if (argsObject) {

@@ -93,9 +93,10 @@ class BaseMCP {
       capabilities.prompts = {};
     }
 
-    if (this.rootsManager.list().length) {
-      capabilities.roots = {};
-    }
+    // Note: roots capability is not supported in current MCP SDK version
+    // if (this.rootsManager.list().length) {
+    //   capabilities.roots = {};
+    // }
 
     // TODO: samplings: {},
     // TODO: experimental: {},
@@ -295,7 +296,7 @@ class BaseMCP {
 
     this.server.sendLoggingMessage({
       level,
-      message: LogFormatter.format(level, message),
+      data: LogFormatter.format(level, message),
     });
   }
 

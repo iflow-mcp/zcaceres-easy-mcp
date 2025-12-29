@@ -1,10 +1,13 @@
 {
-  "name": "easy-mcp",
+  "name": "@iflow-mcp/zcaceres_easy-mcp",
   "module": "index.ts",
   "version": "1.0.1",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
+  "bin": {
+    "easy-mcp": "dist/index.js"
+  },
   "description": "The simplest way to create Model Context Protocol (MCP) servers in TypeScript.",
   "repository": {
     "type": "git",
@@ -32,7 +35,7 @@
     "inspect:decorators": "bunx @modelcontextprotocol/inspector bun run start:decorators",
     "inspect:express": "bunx @modelcontextprotocol/inspector bun run start:express",
     "dev": "bun --watch index.ts",
-    "build": "bun build ./index.ts --outdir ./dist && tsc",
+    "build": "bun build ./index.ts --outdir ./dist --target node && tsc",
     "test": "bun test --tsconfig-override tsconfig.json lib",
     "semantic-release": "semantic-release",
     "prepublishOnly": "bun run build"
